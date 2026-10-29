@@ -204,6 +204,7 @@
     content: counter(s); font: 400 1.5rem/1 var(--font-display); color: var(--accent);
     font-variant-numeric: lining-nums;
   }
+  .registered-note { padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-wash); border-radius: var(--radius); font-size: 0.95rem; }
   .try-on { display: inline-block; padding: 8px 12px; background: var(--accent-wash); border-radius: var(--radius); font-size: 0.95rem; }
 
   .doc {
@@ -303,7 +304,7 @@
   <p class="lede">Tio korta frågor om hur du faktiskt arbetade med en verklig uppgift. Du får en bild av ditt arbetssätt, ett experiment att prova på en vanlig arbetsuppgift och en färdig prompt att ta med till din AI-assistent.</p>
   <ul class="facts">
     <li>Tre till fyra minuter</li>
-    <li>Inget sparas eller skickas</li>
+    <li>Dina svar sparas eller skickas inte automatiskt. Du väljer om du vill kopiera eller mejla resultatet.</li>
     <li>Inget rätt eller fel</li>
   </ul>
 </header>
@@ -366,6 +367,7 @@
     <div class="block">
       <h2>Spara eller dela (valfritt)</h2>
       <p>Kopiera resultatet om du vill jämföra med hur du arbetar om några veckor. Du kan också mejla det till mig. Jag läser alla svar och hör gärna vad du vill prova, särskilt om du beskrev en uppgift där AI inte räckte till.</p>
+      <p class="registered-note"><strong>För dig som är anmäld till kursen:</strong> Inför första kurstillfället den 4 november: spara gärna resultatet och välj en sak i ditt arbetssätt som du vill pröva. Du väljer själv om du vill mejla det till Robert. Har du inte gjort självreflektionen går det bra att börja med en uppgift eller fråga på plats.</p>
       <div class="actions">
         <button type="button" class="ghost" id="copy-result">Kopiera mitt resultat</button>
         <button type="button" class="ghost" id="mail-result">Mejla resultatet till Robert</button>
@@ -381,7 +383,7 @@
           <li>4 nov</li>
           <li>11 nov</li>
           <li>18 nov</li>
-          <li class="deadline">Sista anmälan 28 okt</li>
+          <li class="deadline">Sista anmälan 30 okt</li>
         </ul>
         <a class="cta" id="course-link" href="#">Läs mer om kursen</a>
       </aside>
@@ -578,7 +580,7 @@ const EXPERIMENTS = {
     title: "Bestäm vad AI får stödja sig på",
     why: "Ett flytande svar kan bygga på vad som helst. När du styr källorna kan du också kontrollera dem.",
     steps: [
-      "Välj ett avgränsat underlag som du får använda, till exempel en publik mall eller ett anonymiserat avsnitt.",
+      "Välj ett avgränsat underlag som du får använda, till exempel en publik mall eller ett påhittat exempel.",
       "Be AI hålla sig till underlaget, hänvisa till avsnitt och säga till när något saknas.",
       "Öppna hänvisningarna. Stämmer de?"
     ]
@@ -827,7 +829,7 @@ function showResult(e) {
     <p class="exp-why">${esc(exp.why)}</p>
     <ol class="exp-steps">${exp.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join("")}</ol>
     <p class="try-on"><strong>Prova det på:</strong> ${esc(taskText(a))}</p>
-    <p class="muted">Använd material som du får använda, eller ett påhittat eller anonymiserat exempel.</p>`;
+    <p class="muted">Använd material som du får lämna i den tjänst och det konto din organisation tillåter. Ett påhittat exempel fungerar bra. Att bara byta namn kan lämna annat känsligt innehåll kvar.</p>`;
 
   $("#prompt").textContent = buildPrompt(a, expId);
   $("#course-link").href = CONFIG.courseUrl;
