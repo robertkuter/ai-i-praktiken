@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Ditt nästa AI-experiment</title>
 <meta name="description" content="En kort självreflektion för bolagsjurister: hur du arbetar med AI i dag och ett konkret nästa experiment.">
-<!-- Status: v0.10-working · owner: Robert Kuter · build lab, not yet promoted -->
+<!-- Status: v0.11-working · owner: Robert Kuter · build lab, not yet promoted -->
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -323,7 +323,7 @@
 
 <main class="wrap">
   <form id="quiz" novalidate>
-    <p class="intro muted">Frågor märkta <span class="part-tag seminar">Grunden</span> bygger på seminariet <em>AI i bolagsjuristens vardag</em>. Deltagarmaterialet finns <a href="https://business.legalworks.se/nedladdning" target="_blank" rel="noopener">hos LegalWorks</a> om du inte var där. Frågor märkta <span class="part-tag course">Kursen</span> handlar om det som övas på kursdagen <a id="intro-course-link" href="#" target="_blank" rel="noopener"><em>AI i praktiken för bolagsjurister</em></a>, en dag hos LegalWorks.</p>
+    <p class="intro muted">Frågor märkta <span class="part-tag seminar">Grunden</span> handlar om fyra saker som avgör om AI ger dig något du kan använda: uppdraget, källorna, arbetsunderlaget och kontrollen. Kursdagen <a id="intro-course-link" href="#" target="_blank" rel="noopener"><em>AI i praktiken för bolagsjurister</em></a> bygger på dem. Frågor märkta <span class="part-tag course">Fördjupning</span> handlar om hur du fördelar arbetet, samtalar med AI, beslutar och tar vara på det som fungerade.</p>
     <div id="questions"></div>
     <div class="submit-row">
       <button type="submit" id="submit" disabled>Visa mitt resultat</button>
@@ -341,7 +341,7 @@
           <div class="profile" id="profile-seminar"></div>
         </div>
         <div>
-          <h3 class="half-h"><span class="part-tag course">Kursen</span> Att fördela, samtala, besluta och återanvända</h3>
+          <h3 class="half-h"><span class="part-tag course">Fördjupning</span> Att fördela, samtala, besluta och återanvända</h3>
           <div class="profile" id="profile-course"></div>
         </div>
       </div>
@@ -393,7 +393,7 @@
 </main>
 
 <footer class="wrap">
-  <p>Det här är ett reflektionsstöd. Det är inget validerat test och ingen juridisk rådgivning. Grundfrågorna följer de fyra frågorna från seminariet <em>AI i bolagsjuristens vardag</em>: uppdraget, källorna, arbetsunderlaget och kontrollen. De övriga följer kursens arbetsgång, och de två sista kursdagens två vägar.</p>
+  <p>Grundfrågorna är de fyra frågor som kursdagen bygger på. Var du på seminariet <em>AI i bolagsjuristens vardag</em> känner du igen dem, och <a href="https://business.legalworks.se/nedladdning" target="_blank" rel="noopener">materialet finns hos LegalWorks</a>. De två sista frågorna hjälper dig att välja väg på kursdagen.</p>
   <p>Sidan är byggd med AI-stöd. Koden är öppen <a href="https://github.com/robertkuter/ai-i-praktiken" target="_blank" rel="noopener">på GitHub</a> om du vill se hur den fungerar.</p>
   <div class="signature">
     <svg class="rk" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4"/><text x="16" y="22" text-anchor="middle">RK</text></svg>
@@ -410,10 +410,10 @@ const CONFIG = {
     courseUrl: "https://nordiclegaltechday.com/nltd-academy-kurs-ai-i-praktiken-for-bolagsjurister_test/",
     // Facts shown in the course box. Placeholders until Robert and Ulf settle them.
     course: { date: "[DATUM]", place: "[ORT]", time: "09.00–16.00", deadline: "[SISTA ANMÄLAN]" },
-  version: "v0.10"
+  version: "v0.11"
 };
 
-// part: "seminar" = the free seminar's four questions; "course" = what the paid course adds.
+// part: "seminar" = Grunden, the four questions the course day builds on; "course" = Fördjupning (labels in PART_LABEL).
 // Each question is a checklist in a fixed, deliberately mixed order (no weight pattern).
 // Items carry a hidden weight w (0–2); the person never sees it.
 // Score per area = sum of ticked weights → 0 = level 0, 1–2 = level 1, 3+ = level 2.
@@ -681,13 +681,13 @@ const ROUTES = {
   both: "Båda vägarna kan passa. Se vad du bygger i varje väg och välj den uppgift du gör oftast.",
   after: "Du anger vad du lutar åt när du anmäler dig och bestämmer dig senast vid lunch på kursdagen."
 };
-const NEWCOMER_FIT = "Kursen är för dig som redan använder AI i jobbet. Börja med experimentet ovan och prova några gånger. Gör gärna självskattningen igen efteråt.";
+const NEWCOMER_FIT = "Kursen är för dig som redan använder AI i jobbet. Börja med experimentet ovan och prova några gånger. Gör gärna självreflektionen igen efteråt.";
 
 /* ---------- Rendering ---------- */
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const byId = Object.fromEntries(DIMENSIONS.map((d) => [d.id, d]));
-const PART_LABEL = { seminar: "Grunden", course: "Kursen" };
+const PART_LABEL = { seminar: "Grunden", course: "Fördjupning" };
 
 const SECTIONS = [
   { id: ANCHOR.id, label: ANCHOR.name },
