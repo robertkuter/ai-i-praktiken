@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Ditt nästa AI-experiment</title>
 <meta name="description" content="En kort självreflektion för bolagsjurister: hur du arbetar med AI i dag och ett konkret nästa experiment.">
-<!-- Status: v0.12-working · owner: Robert Kuter · build lab, not yet promoted -->
+<!-- Status: v0.13-working · owner: Robert Kuter · build lab, not yet promoted -->
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -410,7 +410,7 @@ const CONFIG = {
     courseUrl: "https://nordiclegaltechday.com/nltd-academy-kurs-ai-i-praktiken-for-bolagsjurister_test/",
     // Facts shown in the course box. Placeholders until Robert and Ulf settle them.
     course: { date: "[DATUM]", place: "[ORT]", time: "09.00–16.00", deadline: "[SISTA ANMÄLAN]" },
-  version: "v0.12"
+  version: "v0.13"
 };
 
 // part: "seminar" = Grunden, the four questions the course day builds on; "course" = Fördjupning (labels in PART_LABEL).
@@ -679,7 +679,7 @@ const ROUTES = {
                             : "Du behöver ingen lista i dag. Har du inga egna mejl som du får använda finns övningsmaterial.",
        prompt: "När experimentet är klart: hjälp mig också att göra en lista med vad, vem, när och status ur ett par mejl som jag får använda." },
   both: "Båda vägarna kan passa. Se vad du bygger i varje väg och välj den uppgift du gör oftast.",
-  after: "Du anger vad du lutar åt när du anmäler dig och bestämmer dig senast vid lunch på kursdagen."
+  after: "Du anger vilken väg du tror passar dig när du anmäler dig och bestämmer dig senast vid lunch på kursdagen."
 };
 const NEWCOMER_FIT = "Kursen är för dig som redan använder AI i jobbet. Börja med experimentet ovan och prova några gånger. Gör gärna självreflektionen igen efteråt.";
 
@@ -879,7 +879,7 @@ Utgångspunkt: ${anchor}
 ${lines}
 Uppgift att prova på: ${taskText(a)}${a.fellShort ? `\nSenast AI inte räckte till: ${a.fellShort}` : ""}
 Nästa experiment: ${EXPERIMENTS[expId].title}
-Stämmer i dag: ${todayText(a).toLowerCase()}${isNewcomer(a) ? "" : `\nLutar åt på kursdagen: ${leanFor(a) ? ROUTES[leanFor(a)].label : "båda kan passa"}`}`;
+Stämmer i dag: ${todayText(a).toLowerCase()}${isNewcomer(a) ? "" : `\nVäg som passar dig: ${leanFor(a) ? ROUTES[leanFor(a)].label : "båda kan passa"}`}`;
 }
 
 let last = null;
