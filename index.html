@@ -405,12 +405,11 @@
 /* ---------- Configuration: edit content here ---------- */
 const CONFIG = {
   contactEmail: "robert.kuter@legalworks.se",
-  // [LÄNK]: the LW page for the one-day course. Placeholder until the page is live.
-    // TEST page (Robert, 9 Dec). Replace with the final LW page before any push.
-    courseUrl: "https://nordiclegaltechday.com/nltd-academy-kurs-ai-i-praktiken-for-bolagsjurister_test/",
-    // Facts shown in the course box. Placeholders until Robert and Ulf settle them.
-    course: { date: "[DATUM]", place: "[ORT]", time: "09.00–16.00", deadline: "[SISTA ANMÄLAN]" },
-  version: "v0.13"
+  // Course page on the LW site. Booking, price and cancellation live there, not here.
+  courseUrl: "https://nordiclegaltechday.com/nltd-academy-kurs-ai-i-praktiken-for-bolagsjurister_febr/",
+  // Course box: date and city only. Leave a field empty ("") to hide it.
+  course: { date: "Onsdag 3 februari 2027", place: "Stockholm", time: "", deadline: "" },
+  version: "v0.14"
 };
 
 // part: "seminar" = Grunden, the four questions the course day builds on; "course" = Fördjupning (labels in PART_LABEL).
@@ -679,7 +678,7 @@ const ROUTES = {
                             : "Du behöver ingen lista i dag. Har du inga egna mejl som du får använda finns övningsmaterial.",
        prompt: "När experimentet är klart: hjälp mig också att göra en lista med vad, vem, när och status ur ett par mejl som jag får använda." },
   both: "Båda vägarna kan passa. Se vad du bygger i varje väg och välj den uppgift du gör oftast.",
-  after: "Du anger vilken väg du tror passar dig när du anmäler dig och bestämmer dig senast vid lunch på kursdagen."
+  after: "Efter anmälan anger du vilken väg du tror passar dig, och du bestämmer dig senast vid lunch på kursdagen."
 };
 const NEWCOMER_FIT = "Kursen är för dig som redan använder AI i jobbet. Börja med experimentet ovan och prova några gånger. Gör gärna självreflektionen igen efteråt.";
 
@@ -951,8 +950,8 @@ async function copy(text, statusEl, okMsg, fallbackEl) {
 renderQuestions();
 {
   const c = CONFIG.course;
-  $("#course-facts").innerHTML = [c.date, c.place, c.time].map((t) => `<li>${esc(t)}</li>`).join("") +
-    `<li class="deadline">Sista anmälan ${esc(c.deadline)}</li>`;
+  $("#course-facts").innerHTML = [c.date, c.place, c.time].filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join("") +
+    (c.deadline ? `<li class="deadline">Sista anmälan ${esc(c.deadline)}</li>` : "");
   $("#intro-course-link").href = CONFIG.courseUrl;
 }
 $("#quiz").addEventListener("change", (e) => {
